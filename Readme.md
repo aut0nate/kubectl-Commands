@@ -13,10 +13,14 @@ This repository contains a collection of kubectl commands that I’ve found part
 - [Pod & Workload Management](#pod--workload-management)
 - [Service & Networking](#service--networking)
 - [Namespace Management](#namespace-management)
+- [Secrets & ConfigMaps](#secrets--configmaps)
 - [Describing & Editing Resources](#describing--editing-resources)
 - [Scaling & Rolling Updates](#scaling--rolling-updates)
 - [Resource Creation & Deletion](#resource-creation--deletion)
 - [Exec & Debugging](#exec--debugging)
+- [File Copying](#file-copying)
+- [Resource Usage](#resource-usage)
+- [Ingress](#ingress)
 - [Advanced Queries](#advanced-queries)
 
 ---
@@ -76,8 +80,8 @@ kubectl get pods -A
 # List all pods in a specific namespace
 kubectl get pods -n <namespace>
 
-# List all pods in the kube-system namespace
-kubectl get pods -n kube-system
+# List all pods in a system namespace
+kubectl get pods -n <system_namespace>
 
 # List pods and services in a namespace, wide output
 kubectl get pods,services -n <namespace> -o wide
@@ -88,8 +92,14 @@ kubectl get pod --all-namespaces -o wide
 # List deployments in a namespace
 kubectl get deployments -n <namespace>
 
+# List deployments in a namespace using the short resource name
+kubectl get deploy -n <namespace>
+
 # List replica sets in a namespace
 kubectl get replicasets -n <namespace>
+
+# List replica sets in a namespace using the short resource name
+kubectl get rs -n <namespace>
 ```
 
 [⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
@@ -102,8 +112,17 @@ kubectl get replicasets -n <namespace>
 # List all services in all namespaces
 kubectl get services -A
 
+# List services in a namespace using the short resource name
+kubectl get svc -n <namespace>
+
 # Describe a service
 kubectl describe service <service_name>
+
+# Forward a local port to a service in a namespace
+kubectl port-forward -n <namespace> service/<service_name> <local_port>:<service_port>
+
+# Forward a local port to a service and listen on a specific local address
+kubectl port-forward -n <namespace> service/<service_name> <local_port>:<service_port> --address <local_address>
 
 # Delete a service
 kubectl delete service <service_name>
@@ -118,6 +137,26 @@ kubectl delete service <service_name>
 ```bash
 # Create a new namespace
 kubectl create namespace <namespace>
+```
+
+[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
+
+---
+
+## Secrets & ConfigMaps
+
+```bash
+# List ConfigMaps in a namespace
+kubectl get cm -n <namespace>
+
+# List secrets in a namespace
+kubectl get secrets -n <namespace>
+
+# Get all data keys and encoded values from a secret
+kubectl get secret <secret_name> -n <namespace> -o jsonpath='{.data}'
+
+# Decode a specific key from a secret
+kubectl get secret <secret_name> -n <namespace> -o jsonpath='{.data.<secret_key>}' | base64 --decode
 ```
 
 [⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
@@ -142,6 +181,9 @@ kubectl describe replicaset <replica_set_name>
 # Describe a deployment
 kubectl describe deployment <deployment_name>
 
+# Export a deployment definition as YAML
+kubectl get deployment <deployment_name> -n <namespace> -o yaml
+
 # Edit a replica set
 kubectl edit replicaset <replica_set_name>
 
@@ -159,8 +201,20 @@ kubectl edit -f <yaml_file>
 # Scale a replica set to a specific number of replicas
 kubectl scale --replicas=<no_of_replicas> rs/<replica_set_name>
 
+# Scale a deployment in a namespace to a specific number of replicas
+kubectl scale deployment <deployment_name> --replicas=<no_of_replicas> -n <namespace>
+
 # Set a new image for a deployment
 kubectl set image deployment/<deployment_name> <container_name>=<image_version>
+
+# Check the rollout status for a deployment in a namespace
+kubectl rollout status deployment/<deployment_name> -n <namespace>
+
+# View the rollout history for a deployment in a namespace
+kubectl rollout history deployment/<deployment_name> -n <namespace>
+
+# Roll back a deployment to the previous version
+kubectl rollout undo deployment/<deployment_name> -n <namespace>
 ```
 
 [⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
@@ -204,6 +258,54 @@ kubectl exec -it <pod> -- /bin/sh
 
 # Execute an interactive shell in a specific container within a pod and namespace
 kubectl exec -it <pod> -n <namespace> -c <container_name> -- /bin/sh
+```
+
+[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
+
+---
+
+## File Copying
+
+```bash
+# Copy a local file into a pod in a namespace
+kubectl cp <local_file_path> <pod_name>:<pod_file_path> -n <namespace>
+```
+
+[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
+
+---
+
+## Resource Usage
+
+```bash
+# Show CPU and memory usage for all nodes
+kubectl top nodes
+
+# Show CPU and memory usage for pods in a namespace
+kubectl top pods -n <namespace>
+
+# Show CPU and memory usage for pods in all namespaces
+kubectl top pods -A
+```
+
+[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
+
+---
+
+## Ingress
+
+```bash
+# List available ingress classes
+kubectl get ingressclass
+
+# List ingress resources in all namespaces
+kubectl get ingress -A
+
+# Find pods in all namespaces with a matching name
+kubectl get pods -A | grep -i <search_term>
+
+# Find services in all namespaces with a matching name
+kubectl get svc -A | grep -i <search_term>
 ```
 
 [⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
