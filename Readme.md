@@ -1,29 +1,42 @@
+<a name="top"></a>
+
 # kubectl Commands Cheatsheet
 
-![Kubernetes](https://img.shields.io/badge/kubernetes-%23326ce5.svg?style=for-the-badge&logo=kubernetes&logoColor=white)
+![Kubernetes](https://img.shields.io/badge/kubernetes-%23326ce5.svg?style=flat&logo=kubernetes&logoColor=white)
+![Cluster administration](https://img.shields.io/badge/Cluster%20administration-374B71?style=flat)
 
-This repository contains a collection of kubectl commands that I’ve found particularly useful as part of my learning process. Commands are grouped into categories for easy reference.
+I keep these kubectl examples together for hands-on Kubernetes practice. Start with the cluster context, then find a workload or investigate a failing pod.
 
----
+**Quick Lookups** · [Cluster & Version Info](#cluster--version-info) · [Pod & Workload Management](#pod--workload-management) · [Exec & Debugging](#exec--debugging)
+
+> [!WARNING]
+> Check the current context with `kubectl config current-context` and confirm the namespace before changing resources. Treat Secret output as sensitive, even when encoded.
 
 ## Contents
+
+**Explore the Cluster**
 
 - [Cluster & Version Info](#cluster--version-info)
 - [Resource Discovery](#resource-discovery)
 - [Pod & Workload Management](#pod--workload-management)
 - [Service & Networking](#service--networking)
+
+**Configure and Change**
+
 - [Namespace Management](#namespace-management)
 - [Secrets & ConfigMaps](#secrets--configmaps)
 - [Describing & Editing Resources](#describing--editing-resources)
 - [Scaling & Rolling Updates](#scaling--rolling-updates)
 - [Resource Creation & Deletion](#resource-creation--deletion)
+
+**Troubleshoot**
+
 - [Exec & Debugging](#exec--debugging)
 - [File Copying](#file-copying)
 - [Resource Usage](#resource-usage)
 - [Ingress](#ingress)
 - [Advanced Queries](#advanced-queries)
 
----
 
 ## Cluster & Version Info
 
@@ -35,9 +48,7 @@ kubectl version
 kubectl cluster-info
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
-
----
+[↑ Back to Top](#top) · [Contents](#contents)
 
 ## Resource Discovery
 
@@ -58,9 +69,7 @@ kubectl get nodes
 kubectl get namespaces
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
-
----
+[↑ Back to Top](#top) · [Contents](#contents)
 
 ## Pod & Workload Management
 
@@ -102,9 +111,7 @@ kubectl get replicasets -n <namespace>
 kubectl get rs -n <namespace>
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
-
----
+[↑ Back to Top](#top) · [Contents](#contents)
 
 ## Service & Networking
 
@@ -128,9 +135,7 @@ kubectl port-forward -n <namespace> service/<service_name> <local_port>:<service
 kubectl delete service <service_name>
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
-
----
+[↑ Back to Top](#top) · [Contents](#contents)
 
 ## Namespace Management
 
@@ -139,9 +144,7 @@ kubectl delete service <service_name>
 kubectl create namespace <namespace>
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
-
----
+[↑ Back to Top](#top) · [Contents](#contents)
 
 ## Secrets & ConfigMaps
 
@@ -159,9 +162,7 @@ kubectl get secret <secret_name> -n <namespace> -o jsonpath='{.data}'
 kubectl get secret <secret_name> -n <namespace> -o jsonpath='{.data.<secret_key>}' | base64 --decode
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
-
----
+[↑ Back to Top](#top) · [Contents](#contents)
 
 ## Describing & Editing Resources
 
@@ -191,9 +192,7 @@ kubectl edit replicaset <replica_set_name>
 kubectl edit -f <yaml_file>
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
-
----
+[↑ Back to Top](#top) · [Contents](#contents)
 
 ## Scaling & Rolling Updates
 
@@ -217,9 +216,7 @@ kubectl rollout history deployment/<deployment_name> -n <namespace>
 kubectl rollout undo deployment/<deployment_name> -n <namespace>
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
-
----
+[↑ Back to Top](#top) · [Contents](#contents)
 
 ## Resource Creation & Deletion
 
@@ -246,9 +243,7 @@ kubectl delete pods --all
 kubectl delete replicaset <replica_set_name>
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
-
----
+[↑ Back to Top](#top) · [Contents](#contents)
 
 ## Exec & Debugging
 
@@ -260,9 +255,7 @@ kubectl exec -it <pod> -- /bin/sh
 kubectl exec -it <pod> -n <namespace> -c <container_name> -- /bin/sh
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
-
----
+[↑ Back to Top](#top) · [Contents](#contents)
 
 ## File Copying
 
@@ -271,9 +264,7 @@ kubectl exec -it <pod> -n <namespace> -c <container_name> -- /bin/sh
 kubectl cp <local_file_path> <pod_name>:<pod_file_path> -n <namespace>
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
-
----
+[↑ Back to Top](#top) · [Contents](#contents)
 
 ## Resource Usage
 
@@ -288,9 +279,7 @@ kubectl top pods -n <namespace>
 kubectl top pods -A
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
-
----
+[↑ Back to Top](#top) · [Contents](#contents)
 
 ## Ingress
 
@@ -308,9 +297,7 @@ kubectl get pods -A | grep -i <search_term>
 kubectl get svc -A | grep -i <search_term>
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
-
----
+[↑ Back to Top](#top) · [Contents](#contents)
 
 ## Advanced Queries
 
@@ -319,4 +306,4 @@ kubectl get svc -A | grep -i <search_term>
 kubectl get pods -n <namespace> -o jsonpath='{range.items[*]}{.metadata.name}{"\t"}{.spec.containers[].resources.requests.memory}{"\n"}{end}'
 ```
 
-[⬆ ʀᴇᴛᴜʀɴ ᴛᴏ ᴄᴏɴᴛᴇɴᴛꜱ](#contents)
+[↑ Back to Top](#top) · [Contents](#contents)
